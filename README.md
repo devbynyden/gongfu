@@ -10,6 +10,12 @@ Gongfu puts a tiny **gaiwan**, a lidded Chinese tea bowl, in your Mac’s menu b
 
 Under the lid is Apple’s built-in `caffeinate` command. We told it this was a tea app. It took the news surprisingly well.
 
+<p align="center">
+  <img src="docs/gongfu-preview.png" width="460" alt="Gongfu’s tilted gaiwan above the right-click menu, showing 30 minutes remaining, timer options, battery protection and display settings.">
+  <br>
+  <em>A preview of Gongfu’s right-click menu, styled for the README.</em>
+</p>
+
 ## Download and install
 
 **[Download Gongfu v1.2 for Mac](https://github.com/devbynyden/gongfu/releases/download/v1.2/Gongfu-1.2-macOS-universal.zip)** · [Release notes and SHA-256 checksum](https://github.com/devbynyden/gongfu/releases/tag/v1.2)
