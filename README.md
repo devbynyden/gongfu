@@ -1,0 +1,61 @@
+<p align="center">
+  <img src="docs/gongfu.png" width="136" alt="A porcelain gaiwan filled with amber tea">
+</p>
+
+<h1 align="center">Gongfu</h1>
+<p align="center"><strong>Keep your Mac awake while you put the kettle on.</strong></p>
+<p align="center">macOS 13+ · Swift 6 · No third-party dependencies</p>
+
+Gongfu puts a tiny **gaiwan**, a lidded Chinese tea bowl, in your Mac’s menu bar. Click it to keep a download, backup or render going while you step away. Click again to let your Mac sleep as usual.
+
+Under the lid is Apple’s built-in `caffeinate` command. We told it this was a tea app. It took the news surprisingly well.
+
+## Your first brew
+
+**Click** to fill the gaiwan. The lid tilts and a little steam escapes. Your Mac stays awake, and the screen can still turn off to save power. **Click again** to stop.
+
+**Right-click** or **Control-click** for the tea menu. Pick **Keep Awake For → 1 Hour** and watch the tea disappear a quarter at a time.
+
+<img src="docs/steep.png" width="720" alt="A one-hour timer shown as a full gaiwan at 60 minutes, three quarters at 45, half at 30, one quarter at 15, and empty when off.">
+
+**Hover** to see how long you’ve been brewing or how much time is left. For a fresh reading, move away and hover again.
+
+## The tea menu
+
+| If you want to… | Choose… |
+| --- | --- |
+| Finish a big upload | **Keep Awake For** → 15 minutes, 30 minutes, 1 hour, 2 hours or 4 hours |
+| Stay awake until the end of the workday | **Custom Timer** → `17:30` for the next 5:30 PM, local time |
+| Give the build another 90 minutes | **Custom Timer** → `90`, `90m` or `1h 30m` |
+| Pack up and leave without thinking about it | **Until Unplugged** while your laptop is on external power |
+| Keep a recipe or presentation visible | Turn on **Keep Display Awake** |
+| Save the last sip of battery | **Battery Protection** stops or blocks sessions at 20% or below on battery power. Pick another threshold or turn it off. |
+| Have the gaiwan ready each morning | **Launch at Login** starts Gongfu with an empty bowl |
+
+Find **Custom Timer** and **Until Unplugged** inside **Keep Awake For**. A new timer replaces the current session. Changing the display setting keeps your deadline. Custom durations run from one minute to seven days. If your tea has been steeping for seven days, please start over.
+
+## Build and install
+
+You’ll need a Mac with macOS 13 or later and Xcode or Apple’s Command Line Tools with Swift 6. Check with `swift --version`. If you need the tools, run `xcode-select --install` first.
+
+```sh
+git clone https://github.com/devbynyden/gongfu.git
+cd gongfu
+./build.sh
+open build
+```
+
+Drag **Gongfu.app** from the build folder into **Applications**, then open it. Look in the menu bar for the gaiwan. Gongfu has no Dock icon. If you’re updating, quit the previous copy first.
+
+The script builds for your Mac’s processor and signs the app locally. No package manager or developer account required.
+
+## Under the lid
+
+- Gongfu prevents **idle sleep**. Closing your laptop lid or choosing Sleep can still suspend work.
+- Gongfu stops only its own `caffeinate` process. A session you started in Terminal can carry on steeping.
+- Battery monitoring uses macOS power notifications. Timed sessions schedule the next tea level or expiry. There’s no clock ticking every second in the background.
+- Preferences stay on your Mac. No accounts, analytics or network requests.
+
+### Run the checks
+
+From a logged-in macOS desktop, run `./build.sh test`. The test app briefly starts real `caffeinate` sessions and checks them with `pmset`. It also simulates unplugging and low battery, tests custom times and verifies the four tea levels. Your charger can stay exactly where it is.
