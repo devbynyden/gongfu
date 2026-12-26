@@ -4,11 +4,21 @@
 
 <h1 align="center">Gongfu</h1>
 <p align="center"><strong>Keep your Mac awake while you put the kettle on.</strong></p>
-<p align="center">macOS 13+ · Swift 6 · No third-party dependencies</p>
+<p align="center">macOS 13+ · Apple silicon and Intel · MIT licence</p>
 
 Gongfu puts a tiny **gaiwan**, a lidded Chinese tea bowl, in your Mac’s menu bar. Click it to keep a download, backup or render going while you step away. Click again to let your Mac sleep as usual.
 
 Under the lid is Apple’s built-in `caffeinate` command. We told it this was a tea app. It took the news surprisingly well.
+
+## Download and install
+
+**[Download Gongfu v1.2 for Mac](https://github.com/devbynyden/gongfu/releases/download/v1.2/Gongfu-1.2-macOS-universal.zip)** · [Release notes and SHA-256 checksum](https://github.com/devbynyden/gongfu/releases/tag/v1.2)
+
+1. Unzip the download. No developer tools needed.
+2. Quit any previous copy and drag **Gongfu.app** into **Applications**.
+3. Open Gongfu and look for the gaiwan in your menu bar. The Dock is strictly for coffee mugs.
+
+**First launch:** This build has an ad hoc signature and has not been notarized by Apple. macOS may block it because it cannot verify the developer. If you trust the download, follow [Apple’s guidance for opening apps safely](https://support.apple.com/en-us/102445). You can also [build from source](#build-from-source).
 
 ## Your first brew
 
@@ -34,7 +44,7 @@ Under the lid is Apple’s built-in `caffeinate` command. We told it this was a 
 
 Find **Custom Timer** and **Until Unplugged** inside **Keep Awake For**. A new timer replaces the current session. Changing the display setting keeps your deadline. Custom durations run from one minute to seven days. If your tea has been steeping for seven days, please start over.
 
-## Build and install
+## Build from source
 
 You’ll need a Mac with macOS 13 or later and Xcode or Apple’s Command Line Tools with Swift 6. Check with `swift --version`. If you need the tools, run `xcode-select --install` first.
 
@@ -59,3 +69,9 @@ The script builds for your Mac’s processor and signs the app locally. No packa
 ### Run the checks
 
 From a logged-in macOS desktop, run `./build.sh test`. The test app briefly starts real `caffeinate` sessions and checks them with `pmset`. It also simulates unplugging and low battery, tests custom times and verifies the four tea levels. Your charger can stay exactly where it is.
+
+Run `./package.sh` to build both architectures and verify the universal ZIP in `build/`. The script includes the licence in the app and writes a separate SHA-256 checksum.
+
+## Licence
+
+Gongfu is available under the [MIT licence](LICENSE). Share the tea. Keep the copyright notice.
