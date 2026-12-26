@@ -14,11 +14,22 @@ Under the lid is Apple’s built-in `caffeinate` command. We told it this was a 
 
 **[Download Gongfu v1.2 for Mac](https://github.com/devbynyden/gongfu/releases/download/v1.2/Gongfu-1.2-macOS-universal.zip)** · [Release notes and SHA-256 checksum](https://github.com/devbynyden/gongfu/releases/tag/v1.2)
 
-1. Unzip the download. No developer tools needed.
-2. Quit any previous copy and drag **Gongfu.app** into **Applications**.
-3. Open Gongfu and look for the gaiwan in your menu bar. The Dock is strictly for coffee mugs.
+1. Download **Gongfu-1.2-macOS-universal.zip** from the link above and double-click it to unzip.
+2. Quit any older copy, then drag **Gongfu.app** into **Applications**.
+3. Open Gongfu from **Applications**. If the gaiwan appears in your menu bar, you’re ready to brew. There’s no Dock icon.
 
-**First launch:** This build has an ad hoc signature and has not been notarized by Apple. macOS may block it because it cannot verify the developer. If you trust the download, follow [Apple’s guidance for opening apps safely](https://support.apple.com/en-us/102445). You can also [build from source](#build-from-source).
+### If macOS can’t verify Gongfu
+
+Gongfu v1.2 is signed locally and hasn’t been notarized by Apple. Only continue if you trust the download and macOS says it can’t verify the developer or check the app for malicious software. **Stop if macOS reports malware, says the app is damaged or warns that it will harm your Mac.**
+
+1. Dismiss the verification alert without moving Gongfu to the Trash.
+2. Open **Apple menu → System Settings → Privacy & Security**.
+3. Scroll down to **Security**. Find the message about Gongfu and click **Open Anyway**.
+4. Authenticate if prompted, then confirm **Open**. Look for the gaiwan in your menu bar.
+
+macOS remembers this exception for Gongfu. **Open Anyway** is available for about an hour after the first attempt. If you missed it, try opening Gongfu again. On a managed Mac, your IT team may restrict this option.
+
+[Apple’s guide to opening downloaded apps safely](https://support.apple.com/en-us/102445) · [Build from source](#build-from-source)
 
 ## Your first brew
 
