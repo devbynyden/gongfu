@@ -8,7 +8,7 @@ flags=(-target "$(uname -m)-apple-macosx13.0" -swift-version 6)
 swiftc "${flags[@]}" -O Sources/*.swift -o "$app/MacOS/Gongfu"
 cp Info.plist "$app/"
 swiftc "${flags[@]}" -parse-as-library Icon.swift -o build/Icon
-build/Icon
+build/Icon Artwork/Ink.png build/Gongfu.iconset
 iconutil -c icns build/Gongfu.iconset -o "$app/Resources/Gongfu.icns"
 codesign --force --sign - build/Gongfu.app
 codesign --verify --strict build/Gongfu.app

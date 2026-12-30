@@ -18,9 +18,8 @@ lipo -create "$work/arm64" "$work/x86_64" -output "$contents/MacOS/Gongfu"
 cp Info.plist "$contents/"
 cp LICENSE "$contents/Resources/"
 swiftc -swift-version 6 -parse-as-library Icon.swift -o "$work/Icon"
-# The icon generator writes relative to build/Gongfu.iconset.
 mkdir -p "$work/build/Gongfu.iconset"
-(cd "$work" && ./Icon)
+"$work/Icon" Artwork/Ink.png "$work/build/Gongfu.iconset"
 iconutil -c icns "$work/build/Gongfu.iconset" -o "$contents/Resources/Gongfu.icns"
 codesign --force --sign - "$app"
 ditto -c -k --norsrc --keepParent "$app" "$work/$archive"
