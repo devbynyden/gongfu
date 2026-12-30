@@ -13,20 +13,20 @@ Under the lid is Apple’s built-in `caffeinate` command. We told it this was a 
 <p align="center">
   <img src="docs/gongfu-preview.png" width="460" alt="Gongfu’s tilted gaiwan above the right-click menu, showing 30 minutes remaining, timer options, battery protection and display settings.">
   <br>
-  <em>The new gaiwan and tea menu. The v1.2.1 download still uses the original menu bar icon.</em>
+  <em>Gongfu’s tilted gaiwan and right-click menu in v1.2.2.</em>
 </p>
 
 ## Download and install
 
-**[Download Gongfu v1.2.1 for Mac](https://github.com/devbynyden/gongfu/releases/download/v1.2.1/Gongfu-1.2.1-macOS-universal.zip)** · [Release notes and SHA-256 checksum](https://github.com/devbynyden/gongfu/releases/tag/v1.2.1)
+**[Download Gongfu v1.2.2 for Mac](https://github.com/devbynyden/gongfu/releases/download/v1.2.2/Gongfu-1.2.2-macOS-universal.zip)** · [Release notes and SHA-256 checksum](https://github.com/devbynyden/gongfu/releases/tag/v1.2.2)
 
-1. Download **Gongfu-1.2.1-macOS-universal.zip** from the link above and double-click it to unzip.
+1. Download **Gongfu-1.2.2-macOS-universal.zip** from the link above and double-click it to unzip.
 2. Quit any older copy, then drag **Gongfu.app** into **Applications**.
 3. Open Gongfu from **Applications**. If the gaiwan appears in your menu bar, you’re ready to brew. There’s no Dock icon.
 
 ### If macOS can’t verify Gongfu
 
-Gongfu v1.2.1 is signed locally and hasn’t been notarized by Apple. Only continue if you trust the download and macOS says it can’t verify the developer or check the app for malicious software. **Stop if macOS reports malware, says the app is damaged or warns that it will harm your Mac.**
+Gongfu v1.2.2 is signed locally and hasn’t been notarized by Apple. Only continue if you trust the download and macOS says it can’t verify the developer or check the app for malicious software. **Stop if macOS reports malware, says the app is damaged or warns that it will harm your Mac.**
 
 1. Dismiss the verification alert without moving Gongfu to the Trash.
 2. Open **Apple menu → System Settings → Privacy & Security**.
