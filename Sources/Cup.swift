@@ -15,44 +15,52 @@ enum Cup {
         context.saveGState()
         defer { context.restoreGState() }
         ink.set()
-        let bowl = NSBezierPath()
-        bowl.move(to: .init(x: 2, y: 10))
-        bowl.line(to: .init(x: 18, y: 10))
-        bowl.curve(to: .init(x: 12, y: 3.6), controlPoint1: .init(x: 16, y: 8.7), controlPoint2: .init(x: 16, y: 4.7))
-        bowl.line(to: .init(x: 8, y: 3.6))
-        bowl.curve(to: .init(x: 2, y: 10), controlPoint1: .init(x: 4, y: 4.7), controlPoint2: .init(x: 4, y: 8.7))
-        bowl.close()
-        bowl.lineJoinStyle = .round
-        bowl.lineWidth = 1.45
+        context.setLineCap(.round)
+        context.setLineJoin(.round)
+        context.setLineWidth(1.35)
+
+        // The saucer is behind the foot. Leave the middle open for the tea.
+        context.move(to: CGPoint(x: 4.7, y: 4.9))
+        context.addCurve(to: CGPoint(x: 15.3, y: 4.9),
+                         control1: CGPoint(x: -8, y: 0.3), control2: CGPoint(x: 28, y: 0.3))
+        context.strokePath()
+
+        let bowl = CGMutablePath()
+        bowl.move(to: CGPoint(x: 1.65, y: 10.8))
+        bowl.addCurve(to: CGPoint(x: 18.35, y: 10.8),
+                      control1: CGPoint(x: 4, y: 8.95), control2: CGPoint(x: 16, y: 8.95))
+        bowl.addCurve(to: CGPoint(x: 12.35, y: 3.55),
+                      control1: CGPoint(x: 16.1, y: 9.2), control2: CGPoint(x: 16.6, y: 5.2))
+        bowl.addQuadCurve(to: CGPoint(x: 7.65, y: 3.55), control: CGPoint(x: 10, y: 3.05))
+        bowl.addCurve(to: CGPoint(x: 1.65, y: 10.8),
+                      control1: CGPoint(x: 3.4, y: 5.2), control2: CGPoint(x: 3.9, y: 9.2))
+        bowl.closeSubpath()
         if level > 0 {
             context.saveGState()
-            bowl.addClip()
-            NSRect(x: 0, y: 0, width: 20, height: 3.6 + 1.6 * CGFloat(level)).fill()
+            context.addPath(bowl)
+            context.clip()
+            context.fill(CGRect(x: 0, y: 0, width: 20, height: level == 4 ? 11 : 3.45 + CGFloat(level)*1.45))
             context.restoreGState()
         }
-        bowl.stroke()
+        context.addPath(bowl)
+        context.strokePath()
 
-        func arc(from left: CGFloat, to right: CGFloat, y: CGFloat, controlY: CGFloat) {
-            let path = NSBezierPath()
-            path.move(to: .init(x: left, y: y))
-            path.curve(to: .init(x: right, y: y), controlPoint1: .init(x: left+3, y: controlY),
-                       controlPoint2: .init(x: right-3, y: controlY))
-            path.lineWidth = 1.4
-            path.lineCapStyle = .round
-            path.stroke()
-        }
-        arc(from: 2.4, to: 17.6, y: 2.4, controlY: 0.65)
-
-        // Pivot the lid about the left edge, then let steam escape on the right.
+        // Keep the lid slightly tilted at rest and lift it when brewing.
         let t = level > 0 ? (progress ?? 1) : 0
         let lift = 1 - pow(max(0, 1 - 2*t), 3)
         context.saveGState()
-        context.translateBy(x: 10, y: 12 + 1.6*lift)
-        context.rotate(by: 0.26*lift)
-        context.translateBy(x: -10, y: -12)
-        arc(from: 4, to: 16, y: 11.8, controlY: 14.4)
-        NSBezierPath(roundedRect: .init(x: 9.05, y: 13, width: 1.9, height: 3), xRadius: 0.9, yRadius: 0.9).fill()
-        NSBezierPath(roundedRect: .init(x: 7.925, y: 14.925, width: 4.15, height: 1.55), xRadius: 0.775, yRadius: 0.775).fill()
+        context.translateBy(x: 3.4, y: 11.05)
+        context.rotate(by: 0.17 + lift*0.18)
+        context.move(to: .zero)
+        context.addCurve(to: CGPoint(x: 13.9, y: 0),
+                         control1: CGPoint(x: 2.8, y: 4.05), control2: CGPoint(x: 10.3, y: 4.6))
+        context.addQuadCurve(to: .zero, control: CGPoint(x: 7.4, y: 0.75))
+        context.strokePath()
+        context.setLineWidth(1.8)
+        context.move(to: CGPoint(x: 7, y: 3.3))
+        context.addLine(to: CGPoint(x: 7, y: 5))
+        context.strokePath()
+        context.fillEllipse(in: CGRect(x: 4.9, y: 4.55, width: 4.2, height: 1.85))
         context.restoreGState()
 
         guard t > 0.2, t < 1 else { return }

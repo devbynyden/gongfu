@@ -13,7 +13,7 @@ Under the lid is Apple’s built-in `caffeinate` command. We told it this was a 
 <p align="center">
   <img src="docs/gongfu-preview.png" width="460" alt="Gongfu’s tilted gaiwan above the right-click menu, showing 30 minutes remaining, timer options, battery protection and display settings.">
   <br>
-  <em>A preview of Gongfu’s right-click menu, styled for the README.</em>
+  <em>The new gaiwan and tea menu. The v1.2.1 download still uses the original menu bar icon.</em>
 </p>
 
 ## Download and install
