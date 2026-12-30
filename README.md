@@ -5,6 +5,7 @@
 <h1 align="center">Gongfu</h1>
 <p align="center"><strong>Keep your Mac awake while you put the kettle on.</strong></p>
 <p align="center">macOS 13+ · Apple silicon and Intel · MIT licence</p>
+<p align="center"><a href="https://gongfu.bynyden.com">gongfu.bynyden.com</a></p>
 
 Gongfu puts a tiny **gaiwan**, a lidded Chinese tea bowl, in your Mac’s menu bar. Click it to keep a download, backup or render going while you step away. Click again to let your Mac sleep as usual.
 
