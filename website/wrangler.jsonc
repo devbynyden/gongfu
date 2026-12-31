@@ -1,0 +1,10 @@
+{
+  "name": "gongfu-site",
+  "compatibility_date": "2026-03-01",
+  "assets": { "directory": "./dist/client" },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "gongfu.bynyden.com", "custom_domain": true }
+  ]
+}
